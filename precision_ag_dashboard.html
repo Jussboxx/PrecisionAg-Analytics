@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrecisionAg Analytics — BC Harvest Network 2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #F1F0ED;
+  --surface: #FFFFFF;
+  --surface-alt: #F7F6F3;
+  --border: rgba(0,0,0,0.07);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.04);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.05);
+  --text-1: #111111;
+  --text-2: #525252;
+  --text-3: #9A9A9A;
+  --teal: #2CBFA8;
+  --sky: #3DAADF;
+  --lavender: #8A78E8;
+  --mint: #4ED4A0;
+  --amber: #E8A842;
+  --coral: #E87A5D;
+  --grad-teal: linear-gradient(135deg, #4DD9C0 0%, #3DAADF 100%);
+  --grad-mint: linear-gradient(135deg, #7FEACB 0%, #4DD9C0 100%);
+  --grad-lav: linear-gradient(135deg, #C4B5F5 0%, #93C5FD 100%);
+  --grad-warm: linear-gradient(135deg, #FFD97D 0%, #7FEACB 100%);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Figtree', sans-serif;
+  background: var(--bg);
+  color: var(--text-1);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+}
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  height: 68px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.logo-icon {
+  width: 34px;
+  height: 34px;
+  background: var(--grad-teal);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--text-1);
+  white-space: nowrap;
+}
+.logo-sub {
+  font-size: 11px;
+  color: var(--text-3);
+  font-weight: 400;
+  margin-top: 1px;
+  white-space: nowrap;
+}
+.divider-v {
+  width: 1px;
+  height: 28px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+.nav {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+}
+.nav-btn {
+  padding: 7px 16px;
+  border: none;
+  background: transparent;
+  border-radius: 9px;
+  font-family: 'Figtree', sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.nav-btn:hover { background: var(--surface-alt); color: var(--text-1); }
+.nav-btn.active {
+  background: var(--text-1);
+  color: #fff;
+  font-weight: 600;
+}
+.header-meta {
+  font-size: 12px;
+  color: var(--text-3);
+  text-align: right;
+  flex-shrink: 0;
+  line-height: 1.5;
+}
+.header-meta strong { color: var(--text-2); font-weight: 600; }
+
+/* ── MAIN ── */
+.main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 28px 32px 48px;
+}
+.tab-panel { display: none; animation: fadeUp 0.3s ease; }
+.tab-panel.active { display: block; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── PAGE TITLE ── */
+.page-title {
+  margin-bottom: 24px;
+}
+.page-title h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text-1);
+}
+.page-title p {
+  font-size: 13.5px;
+  color: var(--text-2);
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+/* ── KPI GRID ── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.kpi-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 22px 22px 20px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.kpi-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+}
+.kpi-card.k-teal::before { background: var(--grad-teal); }
+.kpi-card.k-mint::before { background: var(--grad-mint); }
+.kpi-card.k-lav::before { background: var(--grad-lav); }
+.kpi-card.k-warm::before { background: var(--grad-warm); }
+.kpi-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-3);
+  margin-bottom: 10px;
+}
+.kpi-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--text-1);
+  line-height: 1;
+}
+.kpi-sub {
+  font-size: 12px;
+  color: var(--text-2);
+  margin-top: 8px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.kpi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+.badge-good { background: #E6FAF3; color: #1A8A5E; }
+.badge-warn { background: #FFF5E6; color: #A06020; }
+.badge-info { background: #EEF4FF; color: #2B5BC5; }
+
+/* ── CHART GRID ── */
+.chart-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.chart-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.chart-grid-6040 {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.chart-grid-5545 {
+  display: grid;
+  grid-template-columns: 55fr 45fr;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.chart-grid-4060 {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  transition: box-shadow 0.2s;
+}
+.card:hover { box-shadow: var(--shadow-md); }
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+.card-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-1);
+  letter-spacing: -0.2px;
+}
+.card-subtitle {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: 3px;
+  font-weight: 400;
+}
+.card-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+  background: var(--surface-alt);
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+}
+
+/* ── CHART WRAPPER ── */
+.chart-wrap { position: relative; }
+.chart-wrap.h220 { height: 220px; }
+.chart-wrap.h240 { height: 240px; }
+.chart-wrap.h260 { height: 260px; }
+.chart-wrap.h280 { height: 280px; }
+.chart-wrap.h300 { height: 300px; }
+
+/* ── TABLE ── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.data-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-3);
+  padding: 0 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.data-table td {
+  padding: 11px 10px;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  color: var(--text-2);
+  vertical-align: middle;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: var(--surface-alt); }
+.rank-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-3);
+  width: 22px;
+}
+.plot-id {
+  font-family: 'Syne', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+.stress-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stress-bar {
+  height: 5px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.stress-val {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-1);
+  white-space: nowrap;
+}
+
+/* ── DONUT LEGEND ── */
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.legend-label {
+  font-size: 12.5px;
+  color: var(--text-2);
+  flex: 1;
+  font-weight: 500;
+}
+.legend-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+.donut-flex {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 100%;
+}
+.donut-flex .chart-wrap { flex: 1; min-width: 0; }
+
+/* ── HIGHLIGHTS (TAB 3) ── */
+.highlights-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.highlight-card {
+  background: var(--text-1);
+  border-radius: var(--radius-lg);
+  padding: 24px 22px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.highlight-card::before {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.highlight-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1;
+  background: var(--grad-teal);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.highlight-num.lav {
+  background: var(--grad-lav);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.highlight-num.warm {
+  background: var(--grad-warm);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.highlight-num.mint {
+  background: var(--grad-mint);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.highlight-label {
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.55);
+  margin-top: 10px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+/* ── RECOMMENDATION CARDS ── */
+.rec-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.rec-card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.rec-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  font-size: 18px;
+}
+.rec-icon.teal { background: linear-gradient(135deg, #D0F7F0, #A8EDDF); }
+.rec-icon.blue { background: linear-gradient(135deg, #DEEEFF, #C2E0FF); }
+.rec-icon.lav  { background: linear-gradient(135deg, #EDE9FF, #D8D0FF); }
+.rec-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-1);
+  margin-bottom: 8px;
+  letter-spacing: -0.2px;
+}
+.rec-body {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.6;
+  font-weight: 400;
+}
+.rec-metric {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rec-metric-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-1);
+}
+.rec-metric-label {
+  font-size: 11.5px;
+  color: var(--text-3);
+  font-weight: 500;
+}
+
+/* ── JUSTIFY CARD ── */
+.justify-card {
+  background: var(--text-1);
+  border-radius: var(--radius-xl);
+  padding: 32px 36px;
+  color: #fff;
+  margin-bottom: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 0;
+  position: relative;
+  overflow: hidden;
+}
+.justify-card::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; right: -60px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(78,212,160,0.07);
+}
+.justify-item {
+  padding: 0 28px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+.justify-item:first-child { padding-left: 0; }
+.justify-item:last-child { border-right: none; }
+.justify-eyebrow {
+  font-size: 10.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 10px;
+}
+.justify-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+.justify-num span { 
+  font-size: 18px; 
+  font-weight: 600;
+  opacity: 0.7;
+}
+.justify-desc {
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.5);
+  margin-top: 8px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+/* ── EFFICIENCY TABLE ── */
+.eff-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.eff-table th {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-3);
+  padding: 0 0 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.eff-table td {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  font-size: 13px;
+  color: var(--text-2);
+}
+.eff-table tr:last-child td { border-bottom: none; }
+.eff-pill {
+  display: inline-flex;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.eff-high { background: #E2FBF1; color: #0E7A4A; }
+.eff-med  { background: #FFF3E2; color: #9A5C0C; }
+.eff-low  { background: #FDEAE6; color: #9A3418; }
+
+/* ── STATUS DOTS ── */
+.status-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+}
+.dot-green { background: #2ED49A; }
+.dot-amber { background: #F5BC4C; }
+.dot-red   { background: #F07060; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) {
+  .kpi-grid, .highlights-strip { grid-template-columns: repeat(2, 1fr); }
+  .justify-card { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .chart-grid-2, .chart-grid-6040, .chart-grid-5545, .chart-grid-4060 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 768px) {
+  .header-inner { padding: 0 16px; gap: 16px; }
+  .main { padding: 16px 16px 40px; }
+  .nav-btn { padding: 6px 10px; font-size: 12px; }
+  .rec-cards, .chart-grid-3 { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ HEADER ═══════════════════════════════ -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M9 2C9 2 4 6 4 10.5C4 13.5376 6.46243 16 9 16C11.5376 16 14 13.5376 14 10.5C14 6 9 2 9 2Z" fill="white" opacity="0.9"/>
+          <path d="M9 8V14" stroke="rgba(0,100,80,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M9 10L11.5 7.5" stroke="rgba(0,100,80,0.4)" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-text">PrecisionAg Analytics</div>
+        <div class="logo-sub">BC Harvest Network</div>
+      </div>
+    </div>
+    <div class="divider-v"></div>
+    <nav class="nav">
+      <button class="nav-btn active" onclick="switchTab('operational', this)">⬡ Operational Intelligence</button>
+      <button class="nav-btn" onclick="switchTab('financial', this)">◈ Financial Credibility</button>
+      <button class="nav-btn" onclick="switchTab('strategic', this)">◎ Strategic Insights</button>
+    </nav>
+    <div class="header-meta">
+      <strong>Season 2025</strong> &nbsp;·&nbsp; Feb 15 – Sep 12<br>
+      8 Farms &nbsp;·&nbsp; 20 Greenhouses &nbsp;·&nbsp; 120 Microplots
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════ MAIN ═══════════════════════════════ -->
+<main class="main">
+
+<!-- ═══════════════ TAB 1: OPERATIONAL ═══════════════ -->
+<div id="tab-operational" class="tab-panel active">
+  <div class="page-title">
+    <h1>Operational Intelligence</h1>
+    <p>Real-time sensor network performance · Alert triage · Stress response outcomes across 120 microplots</p>
+  </div>
+
+  <!-- KPI Row -->
+  <div class="kpi-grid">
+    <div class="kpi-card k-teal">
+      <div class="kpi-label">Total Alerts Fired</div>
+      <div class="kpi-value">6,460</div>
+      <div class="kpi-sub">Across 7-month growing season</div>
+      <div class="kpi-badge badge-info">Season total</div>
+    </div>
+    <div class="kpi-card k-mint">
+      <div class="kpi-label">Response Rate</div>
+      <div class="kpi-value">74.6%</div>
+      <div class="kpi-sub">4,819 of 6,460 alerts actioned</div>
+      <div class="kpi-badge badge-good">↑ Active monitoring</div>
+    </div>
+    <div class="kpi-card k-lav">
+      <div class="kpi-label">Avg Response Delay</div>
+      <div class="kpi-value">0.75<span style="font-size:18px;font-weight:500;opacity:0.6"> d</span></div>
+      <div class="kpi-sub">Sub-1-day intervention speed</div>
+      <div class="kpi-badge badge-good">Fast response</div>
+    </div>
+    <div class="kpi-card k-warm">
+      <div class="kpi-label">Stress Reduction Rate</div>
+      <div class="kpi-value">77%</div>
+      <div class="kpi-sub">Post-action stress drop within 3 days</div>
+      <div class="kpi-badge badge-good">Avg delta −0.033</div>
+    </div>
+  </div>
+
+  <!-- Row 2: Alert Timeline + Alert Types -->
+  <div class="chart-grid-6040">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Weekly Alert Volume</div>
+          <div class="card-subtitle">Feb 2025 – Sep 2025 · 31 weeks of monitoring</div>
+        </div>
+        <div class="card-tag">High Pest Pressure dominant</div>
+      </div>
+      <div class="chart-wrap h240">
+        <canvas id="alertTimelineChart"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Alert Type Breakdown</div>
+          <div class="card-subtitle">Classified sensor triggers by category</div>
+        </div>
+      </div>
+      <div class="donut-flex" style="height:240px">
+        <div class="chart-wrap" style="height:180px;width:180px;flex-shrink:0">
+          <canvas id="alertTypeDonut"></canvas>
+        </div>
+        <div class="donut-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#3DAADF"></div><div class="legend-label">High Pest Pressure</div><div class="legend-val">6,410</div></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#8A78E8"></div><div class="legend-label">High VPD</div><div class="legend-val">18</div></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#4ED4A0"></div><div class="legend-label">Low Moisture</div><div class="legend-val">11</div></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#E8A842"></div><div class="legend-label">High Canopy Temp</div><div class="legend-val">6</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 3: Farm Stress + Top Plots -->
+  <div class="chart-grid-5545">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Farm-Level Stress Index</div>
+          <div class="card-subtitle">Season average · Plant stress, pest pressure, disease risk</div>
+        </div>
+        <div class="card-tag">All 8 farms</div>
+      </div>
+      <div class="chart-wrap h280">
+        <canvas id="farmStressChart"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Top 10 High-Stress Plots</div>
+          <div class="card-subtitle">Latest reading · Requires immediate attention</div>
+        </div>
+        <div class="card-tag">Triage queue</div>
+      </div>
+      <div style="overflow:auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Plot</th>
+              <th>Farm</th>
+              <th>Stress Index</th>
+              <th>Pest Pressure</th>
+            </tr>
+          </thead>
+          <tbody id="stressTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 4: Response performance by alert type -->
+  <div class="card" style="margin-bottom:0">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Alert Response Performance by Type</div>
+        <div class="card-subtitle">Response rate and average delay per alert category</div>
+      </div>
+      <div class="card-tag">Operational efficiency</div>
+    </div>
+    <div class="chart-wrap h200">
+      <canvas id="alertResponseChart"></canvas>
+    </div>
+  </div>
+</div><!-- /tab-operational -->
+
+
+<!-- ═══════════════ TAB 2: FINANCIAL ═══════════════ -->
+<div id="tab-financial" class="tab-panel">
+  <div class="page-title">
+    <h1>Financial Credibility</h1>
+    <p>Season profitability · Precision technology ROI · Treatment investment performance · Financing justification</p>
+  </div>
+
+  <!-- KPI Row -->
+  <div class="kpi-grid">
+    <div class="kpi-card k-teal">
+      <div class="kpi-label">Season Revenue</div>
+      <div class="kpi-value">$238K</div>
+      <div class="kpi-sub">All 120 plots combined</div>
+      <div class="kpi-badge badge-good">CAD 2025</div>
+    </div>
+    <div class="kpi-card k-mint">
+      <div class="kpi-label">Season Profit</div>
+      <div class="kpi-value">$71.6K</div>
+      <div class="kpi-sub">Net after all input costs</div>
+      <div class="kpi-badge badge-good">$166K total cost</div>
+    </div>
+    <div class="kpi-card k-lav">
+      <div class="kpi-label">Average ROI</div>
+      <div class="kpi-value">42.8%</div>
+      <div class="kpi-sub">Across all plots and treatments</div>
+      <div class="kpi-badge badge-info">Best: High Light 58.5%</div>
+    </div>
+    <div class="kpi-card k-warm">
+      <div class="kpi-label">Precision Tech ROI</div>
+      <div class="kpi-value">152%</div>
+      <div class="kpi-sub">$47K benefit on $18.6K cost</div>
+      <div class="kpi-badge badge-good">↑ 2.52× return</div>
+    </div>
+  </div>
+
+  <!-- Row 2: ROI by treatment + precision benefit vs cost -->
+  <div class="chart-grid-5545">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">ROI by Treatment</div>
+          <div class="card-subtitle">Average return on investment per treatment strategy</div>
+        </div>
+        <div class="card-tag">7 treatments</div>
+      </div>
+      <div class="chart-wrap h280">
+        <canvas id="roiTreatmentChart"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Precision Benefit vs. Cost</div>
+          <div class="card-subtitle">Avg per-plot precision benefit generated vs. cost incurred</div>
+        </div>
+        <div class="card-tag">Efficiency analysis</div>
+      </div>
+      <div class="chart-wrap h280">
+        <canvas id="precBenefitChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 3: Farm profitability + Input cost breakdown -->
+  <div class="chart-grid-6040">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Farm Profitability Comparison</div>
+          <div class="card-subtitle">Total season profit and precision benefit generated per farm</div>
+        </div>
+        <div class="card-tag">All 8 farms</div>
+      </div>
+      <div class="chart-wrap h260">
+        <canvas id="farmProfitChart"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Input Cost Composition</div>
+          <div class="card-subtitle">Total season spend by input category</div>
+        </div>
+      </div>
+      <div class="donut-flex" style="height:260px">
+        <div class="chart-wrap" style="height:190px;width:190px;flex-shrink:0">
+          <canvas id="inputCostDonut"></canvas>
+        </div>
+        <div class="donut-legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#3DAADF"></div><div class="legend-label">Labor</div><div class="legend-val">$43.8K</div></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#4ED4A0"></div><div class="legend-label">Fertilizer</div><div class="legend-val">$37.7K</div></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#8A78E8"></div><div class="legend-label">Pesticide</div><div class="legend-val">$21.3K</div></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#E8A842"></div><div class="legend-label">Energy</div><div class="legend-val">$5.0K</div></div>
+          <div class="legend-item"><div class="legend-dot" style="background:#2CBFA8"></div><div class="legend-label">Water</div><div class="legend-val">$1.9K</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 4: Weekly precision vs routine spend -->
+  <div class="card" style="margin-bottom:0">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Weekly Spend: Precision vs. Routine</div>
+        <div class="card-subtitle">Precision costs remain a small fraction — proving targeted efficiency over blanket spending</div>
+      </div>
+      <div style="display:flex;gap:14px;align-items:center">
+        <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-2)"><div style="width:12px;height:4px;border-radius:2px;background:#4ED4A0"></div>Routine</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-2)"><div style="width:12px;height:4px;border-radius:2px;background:#3DAADF"></div>Precision</div>
+      </div>
+    </div>
+    <div class="chart-wrap h220">
+      <canvas id="weeklyCostChart"></canvas>
+    </div>
+  </div>
+</div><!-- /tab-financial -->
+
+
+<!-- ═══════════════ TAB 3: STRATEGIC INSIGHTS ═══════════════ -->
+<div id="tab-strategic" class="tab-panel">
+  <div class="page-title">
+    <h1>Strategic Insights</h1>
+    <p>Treatment performance ranking · Precision spending efficiency · Financing justification · Season highlights</p>
+  </div>
+
+  <!-- Highlights Strip -->
+  <div class="highlights-strip">
+    <div class="highlight-card">
+      <div class="highlight-num">$47K</div>
+      <div class="highlight-label">Precision benefit generated from sensor-guided interventions</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-num lav">152%</div>
+      <div class="highlight-label">Precision technology ROI — every $1 spent returned $2.52</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-num mint">58.5%</div>
+      <div class="highlight-label">Best-performing treatment (High Light) season ROI</div>
+    </div>
+    <div class="highlight-card">
+      <div class="highlight-num warm">3.33×</div>
+      <div class="highlight-label">Precision efficiency ratio for the top treatment — High Light</div>
+    </div>
+  </div>
+
+  <!-- Why Financing Is Justified -->
+  <div class="justify-card">
+    <div class="justify-item">
+      <div class="justify-eyebrow">Precision Net Gain</div>
+      <div class="justify-num" style="background:var(--grad-teal);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">$28.4K</div>
+      <div class="justify-desc">Net gain after all precision technology costs recovered — pure upside from sensor deployment</div>
+    </div>
+    <div class="justify-item">
+      <div class="justify-eyebrow">Technology Investment</div>
+      <div class="justify-num" style="background:var(--grad-lav);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">$18.6K</div>
+      <div class="justify-desc">Total precision-attributed spend across 120 plots and 7 months of growing season</div>
+    </div>
+    <div class="justify-item">
+      <div class="justify-eyebrow">Stress Reduction Efficacy</div>
+      <div class="justify-num" style="background:var(--grad-warm);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">77<span>%</span></div>
+      <div class="justify-desc">Of sensor-triggered interventions resulted in measurable plant stress reduction within 3 days</div>
+    </div>
+    <div class="justify-item">
+      <div class="justify-eyebrow">Season Alert Coverage</div>
+      <div class="justify-num" style="background:var(--grad-mint);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">6,460</div>
+      <div class="justify-desc">Sensor events detected and logged — impossible to replicate with manual scouting alone</div>
+    </div>
+  </div>
+
+  <!-- Recommendations -->
+  <div class="rec-cards">
+    <div class="rec-card">
+      <div class="rec-icon teal">🌱</div>
+      <div class="rec-title">Scale High Light Treatment</div>
+      <div class="rec-body">High Light outperformed all 7 treatments with 58.5% ROI and the highest avg profit of $838/plot. It also delivers the strongest precision efficiency ratio at 3.33×. Recommend increasing its plot allocation in Season 2026 — especially across F06 and F08 where infrastructure supports higher PPFD.</div>
+      <div class="rec-metric">
+        <div><div class="rec-metric-val">58.5%</div><div class="rec-metric-label">Treatment ROI</div></div>
+        <div style="text-align:right"><div class="rec-metric-val">$838</div><div class="rec-metric-label">Avg profit/plot</div></div>
+      </div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-icon blue">📡</div>
+      <div class="rec-title">Prioritize Pest Response Protocol</div>
+      <div class="rec-body">99.2% of all alerts were High Pest Pressure events — yet only 74.6% received a response. The 25.4% non-response gap represents a direct margin risk. A faster automated triage protocol targeting sub-12-hour response for High Pest alerts could materially improve the stress reduction rate above 77%.</div>
+      <div class="rec-metric">
+        <div><div class="rec-metric-val">6,410</div><div class="rec-metric-label">Pest alerts fired</div></div>
+        <div style="text-align:right"><div class="rec-metric-val">25.4%</div><div class="rec-metric-label">Unactioned rate</div></div>
+      </div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-icon lav">💰</div>
+      <div class="rec-title">Shift Spend Toward High N + Control</div>
+      <div class="rec-body">High N generates the highest average revenue ($2,179/plot) while maintaining a strong 3.22× precision efficiency. Control plots outperformed Shade and Reduced Pest at lower input cost. Reallocating Shade-treatment resources into High N and Control plots could yield $200–$400 additional profit per reallocated plot.</div>
+      <div class="rec-metric">
+        <div><div class="rec-metric-val">3.22×</div><div class="rec-metric-label">High N precision ratio</div></div>
+        <div style="text-align:right"><div class="rec-metric-val">$1.27×</div><div class="rec-metric-label">Shade ratio (lowest)</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Treatment Timeline + Precision Efficiency Table -->
+  <div class="chart-grid-5545">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Treatment Performance Ranking</div>
+          <div class="card-subtitle">ROI, avg profit, and precision efficiency ratio by treatment</div>
+        </div>
+        <div class="card-tag">Season 2025</div>
+      </div>
+      <div class="chart-wrap h300">
+        <canvas id="treatmentPerformanceChart"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Precision Spending Efficiency by Farm</div>
+          <div class="card-subtitle">Where sensor-driven investment delivered the greatest return</div>
+        </div>
+      </div>
+      <table class="eff-table">
+        <thead>
+          <tr>
+            <th>Farm</th>
+            <th>Precision Benefit</th>
+            <th>Precision Cost</th>
+            <th>Efficiency</th>
+            <th>Tier</th>
+          </tr>
+        </thead>
+        <tbody id="effTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Treatment avg profit bar -->
+  <div class="card" style="margin-bottom:0">
+    <div class="card-header">
+      <div>
+        <div class="card-title">Average Profit per Plot by Treatment</div>
+        <div class="card-subtitle">Net profitability comparison — informing capital allocation for Season 2026</div>
+      </div>
+      <div class="card-tag">Investment guidance</div>
+    </div>
+    <div class="chart-wrap h220">
+      <canvas id="treatmentProfitChart"></canvas>
+    </div>
+  </div>
+
+</div><!-- /tab-strategic -->
+
+</main>
+
+<script>
+// ══════════════════════════════════════════════
+//  DATA
+// ══════════════════════════════════════════════
+const DATA = {
+  weeklyAlerts: [18,58,411,279,282,415,324,609,500,351,422,267,372,354,76,153,31,90,290,13,107,34,37,321,8,91,64,30,362,35,56],
+  alertWeekLabels: ['Feb W1','Feb W2','Feb W3','Mar W1','Mar W2','Mar W3','Mar W4','Apr W1','Apr W2','Apr W3','Apr W4','May W1','May W2','May W3','May W4','May W5','Jun W1','Jun W2','Jun W3','Jun W4','Jul W1','Jul W2','Jul W3','Jul W4','Aug W1','Aug W2','Aug W3','Aug W4','Aug W5','Sep W1','Sep W2'],
+  alertTypes: [6410,18,11,6],
+  alertTypeLabels: ['High Pest Pressure','High VPD','Low Moisture','High Canopy Temp'],
+
+  farms: ['BC Harvest 1','BC Harvest 2','BC Harvest 3','BC Harvest 4','BC Harvest 5','BC Harvest 6','BC Harvest 7','BC Harvest 8'],
+  farmStress:   [0.467,0.495,0.463,0.466,0.475,0.470,0.501,0.469],
+  farmPest:     [0.426,0.426,0.427,0.426,0.426,0.426,0.424,0.426],
+  farmDisease:  [0.142,0.143,0.142,0.142,0.142,0.143,0.142,0.142],
+
+  topStressPlots: [
+    {plot:'P0104',farm:'BC Harvest 2',stress:0.643,pest:0.379},
+    {plot:'P0070',farm:'BC Harvest 1',stress:0.627,pest:0.389},
+    {plot:'P0052',farm:'BC Harvest 5',stress:0.615,pest:0.385},
+    {plot:'P0060',farm:'BC Harvest 1',stress:0.598,pest:0.392},
+    {plot:'P0118',farm:'BC Harvest 6',stress:0.596,pest:0.379},
+    {plot:'P0120',farm:'BC Harvest 6',stress:0.596,pest:0.423},
+    {plot:'P0110',farm:'BC Harvest 4',stress:0.594,pest:0.359},
+    {plot:'P0015',farm:'BC Harvest 2',stress:0.592,pest:0.426},
+    {plot:'P0058',farm:'BC Harvest 5',stress:0.592,pest:0.386},
+    {plot:'P0018',farm:'BC Harvest 8',stress:0.591,pest:0.392},
+  ],
+
+  treatments: ['High Light','Low N','Control','High N','Integrated Pest','Reduced Pest','Shade'],
+  treatmentROI: [0.585,0.453,0.430,0.414,0.381,0.310,0.310],
+  treatmentProfit: [838.7,571.4,580.5,650.6,555.3,399.0,379.2],
+  treatmentPrecBenefit: [546.94,370.34,377.30,422.44,366.98,267.57,260.79],
+  treatmentPrecCost:    [164.10,174.47,137.86,131.04,141.38,142.13,205.59],
+  treatmentPrecEff:     [3.33,2.12,2.74,3.22,2.60,1.88,1.27],
+
+  farmProfit: [15918,3638,2137,5269,9992,11919,1535,21247],
+  farmPrecBenefit: [10479,2343,1389,3521,6517,7766,998,14021],
+  farmPrecCost:    [3857,1901,796,1595,2485,2052,487,5473],
+  farmROI: [0.38,0.31,0.45,0.29,0.46,0.62,0.54,0.45],
+
+  farmEfficiency: [
+    {name:'BC Harvest 6', benefit:7766, cost:2052, ratio:3.79},
+    {name:'BC Harvest 7', benefit:998,  cost:487,  ratio:2.05},
+    {name:'BC Harvest 3', benefit:1389, cost:796,  ratio:1.75},
+    {name:'BC Harvest 5', benefit:6517, cost:2485, ratio:2.62},
+    {name:'BC Harvest 8', benefit:14021,cost:5473, ratio:2.56},
+    {name:'BC Harvest 1', benefit:10479,cost:3857, ratio:2.72},
+    {name:'BC Harvest 2', benefit:2343, cost:1901, ratio:1.23},
+    {name:'BC Harvest 4', benefit:3521, cost:1595, ratio:2.21},
+  ].sort((a,b)=>b.ratio-a.ratio),
+
+  weeklyPrecision: [0,432,1528,606,1061,1116,1606,1311,1461,1128,1377,684,1201,346,662,277,143,461,0,217,208,59,698,252,298,380,51,781,301,0],
+  weeklyRoutine:   [2164,11715,21553,12832,21754,18429,23855,30877,19056,22983,17535,14392,25717,7815,10256,6343,6575,18268,6254,6635,7438,4544,16707,4399,6665,7832,5737,18348,5950,2775],
+  weeklyCostLabels: Array.from({length:30},(_,i)=>'W'+(i+1)),
+};
+
+// ══════════════════════════════════════════════
+//  CHART DEFAULTS
+// ══════════════════════════════════════════════
+Chart.defaults.font.family = "'Figtree', sans-serif";
+Chart.defaults.font.size = 12;
+Chart.defaults.color = '#7A7A7A';
+Chart.defaults.plugins.legend.display = false;
+Chart.defaults.plugins.tooltip.backgroundColor = 'rgba(15,15,15,0.88)';
+Chart.defaults.plugins.tooltip.titleColor = '#fff';
+Chart.defaults.plugins.tooltip.bodyColor = 'rgba(255,255,255,0.75)';
+Chart.defaults.plugins.tooltip.cornerRadius = 10;
+Chart.defaults.plugins.tooltip.padding = {x:12,y:10};
+Chart.defaults.plugins.tooltip.titleFont = {weight:'700',size:12};
+Chart.defaults.plugins.tooltip.bodyFont = {size:12};
+Chart.defaults.scale.grid.color = 'rgba(0,0,0,0.05)';
+Chart.defaults.scale.border.display = false;
+Chart.defaults.scale.ticks.padding = 6;
+
+const COLORS = {
+  teal:'#3DAADF', mint:'#4ED4A0', lav:'#8A78E8',
+  amber:'#E8A842', coral:'#E87A5D', teal2:'#2CBFA8',
+  series: ['#3DAADF','#4ED4A0','#8A78E8','#E8A842','#E87A5D','#2CBFA8','#F0B854'],
+};
+
+function gradFill(ctx, c1, c2, h=300) {
+  const g = ctx.createLinearGradient(0,0,0,h);
+  g.addColorStop(0, c1); g.addColorStop(1, c2);
+  return g;
+}
+function gradH(ctx, c1, c2, w=400) {
+  const g = ctx.createLinearGradient(0,0,w,0);
+  g.addColorStop(0, c1); g.addColorStop(1, c2);
+  return g;
+}
+
+// ══════════════════════════════════════════════
+//  BUILD TABLES
+// ══════════════════════════════════════════════
+function buildStressTable() {
+  const tb = document.getElementById('stressTableBody');
+  const maxS = Math.max(...DATA.topStressPlots.map(d=>d.stress));
+  DATA.topStressPlots.forEach((d,i)=>{
+    const pct = (d.stress/maxS*100).toFixed(0);
+    const col = d.stress > 0.62 ? '#E87A5D' : d.stress > 0.60 ? '#E8A842' : '#3DAADF';
+    tb.innerHTML += `<tr>
+      <td><span class="rank-num">${i+1}</span></td>
+      <td><span class="plot-id">${d.plot}</span></td>
+      <td style="font-size:12px;color:var(--text-2)">${d.farm}</td>
+      <td>
+        <div class="stress-bar-wrap">
+          <div class="stress-bar" style="width:${pct}px;background:${col}"></div>
+          <span class="stress-val" style="color:${col}">${d.stress.toFixed(3)}</span>
+        </div>
+      </td>
+      <td style="font-size:12.5px;font-weight:600;color:var(--text-2)">${d.pest.toFixed(3)}</td>
+    </tr>`;
+  });
+}
+
+function buildEffTable() {
+  const tb = document.getElementById('effTableBody');
+  DATA.farmEfficiency.forEach(d=>{
+    const tier = d.ratio>=3.0 ? ['eff-high','Elite'] : d.ratio>=2.5 ? ['eff-high','High'] : d.ratio>=2.0 ? ['eff-med','Medium'] : ['eff-low','Low'];
+    tb.innerHTML += `<tr>
+      <td style="font-weight:600;color:var(--text-1)">${d.name}</td>
+      <td>$${(d.benefit/1000).toFixed(1)}K</td>
+      <td>$${(d.cost/1000).toFixed(1)}K</td>
+      <td style="font-family:'Syne';font-weight:700;font-size:14px">${d.ratio.toFixed(2)}×</td>
+      <td><span class="eff-pill ${tier[0]}">${tier[1]}</span></td>
+    </tr>`;
+  });
+}
+
+// ══════════════════════════════════════════════
+//  CHARTS
+// ══════════════════════════════════════════════
+let chartsInitialized = {};
+function initCharts(tab) {
+  if (chartsInitialized[tab]) return;
+  chartsInitialized[tab] = true;
+
+  if (tab === 'operational') {
+    // 1. Alert Timeline
+    const ctx1 = document.getElementById('alertTimelineChart').getContext('2d');
+    new Chart(ctx1, {
+      type: 'bar',
+      data: {
+        labels: DATA.alertWeekLabels,
+        datasets: [{
+          data: DATA.weeklyAlerts,
+          backgroundColor: (ctx) => {
+            const v = ctx.dataset.data[ctx.dataIndex];
+            if (v >= 500) return 'rgba(232,122,93,0.75)';
+            if (v >= 300) return 'rgba(232,168,66,0.75)';
+            return 'rgba(61,170,223,0.6)';
+          },
+          borderRadius: 5,
+          borderSkipped: false,
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          tooltip: { callbacks: { title: (i)=>i[0].label, label: (i)=>`${i.raw} alerts` }},
+        },
+        scales: {
+          x: { ticks: { maxRotation: 45, font:{size:10} } },
+          y: { beginAtZero: true, ticks: { callback: v => v > 0 ? v : '' } }
+        }
+      }
+    });
+
+    // 2. Alert Type Donut
+    const ctx2 = document.getElementById('alertTypeDonut').getContext('2d');
+    new Chart(ctx2, {
+      type: 'doughnut',
+      data: {
+        labels: DATA.alertTypeLabels,
+        datasets: [{
+          data: DATA.alertTypes,
+          backgroundColor: ['#3DAADF','#8A78E8','#4ED4A0','#E8A842'],
+          borderWidth: 0,
+          hoverOffset: 4,
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        cutout: '72%',
+        plugins: {
+          tooltip: { callbacks: { label: (i)=>`${i.label}: ${i.raw.toLocaleString()}` }}
+        }
+      }
+    });
+
+    // 3. Farm Stress grouped bars
+    const ctx3 = document.getElementById('farmStressChart').getContext('2d');
+    new Chart(ctx3, {
+      type: 'bar',
+      data: {
+        labels: DATA.farms.map(f=>f.replace('BC Harvest ','')),
+        datasets: [
+          { label:'Plant Stress', data: DATA.farmStress, backgroundColor:'rgba(61,170,223,0.75)', borderRadius:4, borderSkipped:false },
+          { label:'Pest Pressure', data: DATA.farmPest, backgroundColor:'rgba(232,168,66,0.7)', borderRadius:4, borderSkipped:false },
+          { label:'Disease Risk', data: DATA.farmDisease, backgroundColor:'rgba(138,120,232,0.65)', borderRadius:4, borderSkipped:false },
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display:true, position:'top', labels:{ boxWidth:10, boxHeight:10, borderRadius:3, padding:14, font:{size:11.5} }},
+          tooltip: { callbacks: { label: i => `${i.dataset.label}: ${i.raw.toFixed(3)}` }}
+        },
+        scales: {
+          x: { ticks:{ font:{size:11.5} }, stacked:false },
+          y: { beginAtZero:true, max:0.60, ticks:{ callback: v=>`${(v*100).toFixed(0)}%` }}
+        }
+      }
+    });
+
+    // 4. Alert Response Performance
+    const ctx4 = document.getElementById('alertResponseChart').getContext('2d');
+    new Chart(ctx4, {
+      type: 'bar',
+      data: {
+        labels: ['High Pest Pressure','High VPD','Low Moisture','High Canopy Temp'],
+        datasets: [
+          { label:'Response Rate', data:[74.8,11.1,18.2,0], backgroundColor:'rgba(61,170,223,0.7)', borderRadius:4, borderSkipped:false, yAxisID:'y' },
+          { label:'Avg Delay (days)', data:[0.56,0.06,0.18,0], backgroundColor:'rgba(232,168,66,0.65)', borderRadius:4, borderSkipped:false, yAxisID:'y2' },
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display:true, position:'top', labels:{ boxWidth:10, boxHeight:10, borderRadius:3, padding:14, font:{size:11.5} }},
+        },
+        scales: {
+          y:  { beginAtZero:true, max:100, ticks:{ callback: v=>`${v}%` }, title:{display:true,text:'Response Rate (%)',font:{size:11}} },
+          y2: { position:'right', beginAtZero:true, max:3, grid:{display:false}, ticks:{ callback: v=>`${v}d` }, title:{display:true,text:'Avg Delay (days)',font:{size:11}} }
+        }
+      }
+    });
+  }
+
+  if (tab === 'financial') {
+    // 5. ROI by Treatment
+    const ctx5 = document.getElementById('roiTreatmentChart').getContext('2d');
+    const sorted5 = [...DATA.treatments.map((t,i)=>({t,r:DATA.treatmentROI[i]}))].sort((a,b)=>b.r-a.r);
+    new Chart(ctx5, {
+      type: 'bar',
+      data: {
+        labels: sorted5.map(d=>d.t),
+        datasets: [{
+          data: sorted5.map(d=>+(d.r*100).toFixed(1)),
+          backgroundColor: sorted5.map((_,i)=>{
+            const colors = ['rgba(61,170,223,0.75)','rgba(78,212,160,0.7)','rgba(78,212,160,0.6)','rgba(78,212,160,0.55)','rgba(138,120,232,0.6)','rgba(138,120,232,0.5)','rgba(138,120,232,0.45)'];
+            return colors[i];
+          }),
+          borderRadius: 6, borderSkipped: false,
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          tooltip: { callbacks: { label: i=>`ROI: ${i.raw}%` }}
+        },
+        scales: {
+          x: { beginAtZero:true, max:70, ticks:{ callback: v=>`${v}%` }},
+          y: { ticks:{ font:{size:12}, color:'#333' }}
+        }
+      }
+    });
+
+    // 6. Precision Benefit vs Cost (grouped bar)
+    const ctx6 = document.getElementById('precBenefitChart').getContext('2d');
+    new Chart(ctx6, {
+      type: 'bar',
+      data: {
+        labels: DATA.treatments.map(t=>t.length>12?t.substring(0,10)+'…':t),
+        datasets: [
+          { label:'Precision Benefit', data:DATA.treatmentPrecBenefit, backgroundColor:'rgba(61,170,223,0.75)', borderRadius:4, borderSkipped:false },
+          { label:'Precision Cost',    data:DATA.treatmentPrecCost,    backgroundColor:'rgba(232,168,66,0.65)', borderRadius:4, borderSkipped:false },
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display:true, position:'top', labels:{ boxWidth:10, boxHeight:10, borderRadius:3, padding:14, font:{size:11.5} }},
+          tooltip: { callbacks: { label: i=>`${i.dataset.label}: $${i.raw.toFixed(0)}` }}
+        },
+        scales: {
+          x: { ticks:{ font:{size:10.5} }},
+          y: { beginAtZero:true, ticks:{ callback: v=>`$${v}` }}
+        }
+      }
+    });
+
+    // 7. Farm Profit + Precision Benefit
+    const ctx7 = document.getElementById('farmProfitChart').getContext('2d');
+    const farmsSorted = DATA.farms.map((f,i)=>({f,p:DATA.farmProfit[i],b:DATA.farmPrecBenefit[i],r:DATA.farmROI[i]})).sort((a,b)=>b.p-a.p);
+    new Chart(ctx7, {
+      type: 'bar',
+      data: {
+        labels: farmsSorted.map(d=>d.f.replace('BC Harvest ','')),
+        datasets: [
+          { label:'Season Profit', data:farmsSorted.map(d=>d.p), backgroundColor:'rgba(61,170,223,0.75)', borderRadius:4, borderSkipped:false },
+          { label:'Precision Benefit', data:farmsSorted.map(d=>d.b), backgroundColor:'rgba(78,212,160,0.7)', borderRadius:4, borderSkipped:false },
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display:true, position:'top', labels:{ boxWidth:10, boxHeight:10, borderRadius:3, padding:14, font:{size:11.5} }},
+          tooltip: { callbacks: { label: i=>`${i.dataset.label}: $${i.raw.toLocaleString()}` }}
+        },
+        scales: {
+          x: { ticks:{ font:{size:11.5} }},
+          y: { beginAtZero:true, ticks:{ callback: v=>`$${(v/1000).toFixed(0)}K` }}
+        }
+      }
+    });
+
+    // 8. Input Cost Donut
+    const ctx8 = document.getElementById('inputCostDonut').getContext('2d');
+    new Chart(ctx8, {
+      type: 'doughnut',
+      data: {
+        labels: ['Labor','Fertilizer','Pesticide','Energy','Water'],
+        datasets: [{
+          data: [43833,37652,21318,5008,1861],
+          backgroundColor: ['#3DAADF','#4ED4A0','#8A78E8','#E8A842','#2CBFA8'],
+          borderWidth: 0, hoverOffset: 5,
+        }]
+      },
+      options: {
+        responsive:true, maintainAspectRatio:false,
+        cutout:'70%',
+        plugins: {
+          tooltip: { callbacks: { label: i=>`${i.label}: $${i.raw.toLocaleString()}` }}
+        }
+      }
+    });
+
+    // 9. Weekly Precision vs Routine
+    const ctx9 = document.getElementById('weeklyCostChart').getContext('2d');
+    new Chart(ctx9, {
+      type: 'line',
+      data: {
+        labels: DATA.weeklyCostLabels,
+        datasets: [
+          {
+            label:'Routine', data:DATA.weeklyRoutine,
+            borderColor:'rgba(78,212,160,0.9)', borderWidth:2,
+            backgroundColor:'rgba(78,212,160,0.08)',
+            fill:true, tension:0.4, pointRadius:0, pointHoverRadius:5,
+          },
+          {
+            label:'Precision', data:DATA.weeklyPrecision,
+            borderColor:'rgba(61,170,223,0.9)', borderWidth:2.5,
+            backgroundColor:'rgba(61,170,223,0.1)',
+            fill:true, tension:0.4, pointRadius:0, pointHoverRadius:5,
+          },
+        ]
+      },
+      options: {
+        responsive:true, maintainAspectRatio:false,
+        plugins: {
+          legend: { display:true, position:'top', labels:{ boxWidth:12, boxHeight:2, borderRadius:1, padding:16, font:{size:11.5} }},
+          tooltip: { mode:'index', intersect:false, callbacks:{ label: i=>`${i.dataset.label}: $${i.raw.toLocaleString()}` }}
+        },
+        scales: {
+          x: { ticks:{ maxTicksLimit:10, font:{size:10.5} }},
+          y: { beginAtZero:true, ticks:{ callback: v=>`$${(v/1000).toFixed(0)}K` }}
+        }
+      }
+    });
+  }
+
+  if (tab === 'strategic') {
+    // 10. Treatment Performance multi-metric
+    const ctx10 = document.getElementById('treatmentPerformanceChart').getContext('2d');
+    const sortedT = DATA.treatments.map((t,i)=>({t, roi:DATA.treatmentROI[i], eff:DATA.treatmentPrecEff[i], profit:DATA.treatmentProfit[i]})).sort((a,b)=>b.roi-a.roi);
+    new Chart(ctx10, {
+      type: 'bar',
+      data: {
+        labels: sortedT.map(d=>d.t),
+        datasets: [
+          { label:'ROI (%)', data:sortedT.map(d=>+(d.roi*100).toFixed(1)), backgroundColor:'rgba(61,170,223,0.75)', borderRadius:4, borderSkipped:false, yAxisID:'y' },
+          { label:'Precision Efficiency (×)', data:sortedT.map(d=>d.eff), backgroundColor:'rgba(138,120,232,0.65)', borderRadius:4, borderSkipped:false, yAxisID:'y2' },
+        ]
+      },
+      options: {
+        responsive:true, maintainAspectRatio:false,
+        plugins: {
+          legend:{ display:true, position:'top', labels:{ boxWidth:10, boxHeight:10, borderRadius:3, padding:14, font:{size:11.5} }},
+          tooltip: { callbacks:{ label: i=>`${i.dataset.label}: ${i.raw}${i.datasetIndex===0?'%':'×'}` }}
+        },
+        scales: {
+          x: { ticks:{ font:{size:11.5}, color:'#333' }},
+          y:  { beginAtZero:true, max:70, ticks:{ callback: v=>`${v}%` }, title:{display:true,text:'ROI',font:{size:11}} },
+          y2: { position:'right', beginAtZero:true, max:4, grid:{display:false}, ticks:{ callback: v=>`${v}×` }, title:{display:true,text:'Efficiency',font:{size:11}} }
+        }
+      }
+    });
+
+    // 11. Treatment Profit bar
+    const ctx11 = document.getElementById('treatmentProfitChart').getContext('2d');
+    const sortedP = DATA.treatments.map((t,i)=>({t,p:DATA.treatmentProfit[i]})).sort((a,b)=>b.p-a.p);
+    new Chart(ctx11, {
+      type: 'bar',
+      data: {
+        labels: sortedP.map(d=>d.t),
+        datasets: [{
+          label:'Avg Profit/Plot',
+          data: sortedP.map(d=>d.p),
+          backgroundColor: sortedP.map((_,i)=>{
+            const g = ['rgba(61,170,223,0.8)','rgba(78,212,160,0.75)','rgba(78,212,160,0.65)','rgba(138,120,232,0.65)','rgba(138,120,232,0.55)','rgba(232,168,66,0.6)','rgba(232,122,93,0.6)'];
+            return g[i] || 'rgba(61,170,223,0.5)';
+          }),
+          borderRadius: 7, borderSkipped: false,
+        }]
+      },
+      options: {
+        responsive:true, maintainAspectRatio:false,
+        plugins: {
+          tooltip: { callbacks: { label: i=>`Avg Profit: $${i.raw.toFixed(0)}/plot` }}
+        },
+        scales: {
+          x: { ticks:{ font:{size:12}, color:'#333' }},
+          y: { beginAtZero:true, ticks:{ callback: v=>`$${v}` }}
+        }
+      }
+    });
+  }
+}
+
+// ══════════════════════════════════════════════
+//  TAB SWITCHING
+// ══════════════════════════════════════════════
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+  setTimeout(()=>initCharts(name), 50);
+}
+
+// ══════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', ()=>{
+  buildStressTable();
+  buildEffTable();
+  initCharts('operational');
+});
+</script>
+</body>
+</html>
